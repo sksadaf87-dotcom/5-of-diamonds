@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Reveal</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0b0b0b, #000);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* Smoke */
+.smoke{
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  animation: smokeMove 10s infinite linear;
+  opacity:0;
+  pointer-events:none;
+}
+
+@keyframes smokeMove{
+  from{transform:translate(-10%,-10%);}
+  to{transform:translate(10%,10%);}
+}
+
+.container{
+  text-align:center;
+  max-width:320px;
+  z-index:2;
+}
+
+.brand{
+  font-size:14px;
+  letter-spacing:3px;
+  color:#888;
+  margin-bottom:20px;
+}
+
+.tap{
+  font-size:16px;
+  color:#aaa;
+}
+
+/* Card */
+.scene{
+  width:200px;
+  height:280px;
+  margin:30px auto;
+  perspective:1000px;
+}
+
+.card{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transform:scale(0.7);
+  opacity:0;
+  transition:all 1.8s ease;
+}
+
+.card.reveal{
+  opacity:1;
+  transform:scale(1) rotateY(180deg);
+}
+
+.face{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:14px;
+  box-shadow:0 0 70px rgba(255,255,255,0.6);
+}
+
+.back{
+  background:#000;
+}
+
+.front{
+  transform:rotateY(180deg);
+  background:#fff;
+}
+
+.front img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:14px;
+}
+
+/* After text */
+.after{
+  font-size:14px;
+  color:#aaa;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.after.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="smoke" id="smoke"></div>
+
+<div class="container">
+  <div class="brand">MAGIC BHAIYA</div>
+  <div class="tap">Tap anywhere</div>
+
+  <div class="scene">
+    <div class="card" id="card">
+      <div class="face back"></div>
+
+      <div class="face front">
+        <!-- 🔴 LOCAL IMAGE FILE -->
+        <img src="fob.png" alt="Magic Card">
+      </div>
+    </div>
+  </div>
+
+  <div class="after" id="after">
+    You didn’t choose the card.
+  </div>
+</div>
+
+<script>
+let done = false;
+
+document.body.addEventListener("click", () => {
+  if(done) return;
+  done = true;
+
+  const card = document.getElementById("card");
+  const smoke = document.getElementById("smoke");
+  const after = document.getElementById("after");
+
+  smoke.style.opacity = "1";
+  card.classList.add("reveal");
+
+  if(navigator.vibrate) navigator.vibrate([100,50,100]);
+
+  setTimeout(()=> {
+    after.classList.add("show");
+  },1200);
+
+  // 🔴 ADD YOUR FACEBOOK PAGE LINK HERE
+  setTimeout(()=> {
+    window.location.href = "https://www.facebook.com/magicbhaiya";
+  },4500);
+});
+</script>
+
+</body>
+</html>
